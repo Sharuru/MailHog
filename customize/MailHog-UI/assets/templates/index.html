@@ -7,7 +7,7 @@
       <div class="mailtrap-row-line" ng-repeat="cc in message.pCc"><span class="k c">抄送人</span>{{ cc }}</div>
       <div class="mailtrap-row-line" ng-repeat="bcc in message.pBcc"><span class="k b">密送人</span>{{ bcc }}</div>
     </div>
-    <div class="mailtrap-row-meta">{{ absoluteTime(message.Created) }}<br>{{ fileSize(message.Raw.Data.length) }}</div>
+    <div class="mailtrap-row-meta">{{ absoluteTime(message.Created) }}<br>{{ fileSize(listBytes(message)) }}</div>
   </div>
 </script>
 
@@ -77,7 +77,7 @@
         <div class="lab" ng-if="preview.pTo.length">收件人</div>
         <div ng-if="preview.pTo.length">{{ (preview.pTo || []).join("，") }}</div>
         <div class="lab">大小</div>
-        <div>{{ fileSize(preview.Raw.Data.length) }}</div>
+        <div>{{ fileSize(listBytes(preview)) }}</div>
         <div class="lab" ng-if="preview.pCc.length">抄送人</div>
         <div ng-if="preview.pCc.length">{{ (preview.pCc || []).join("，") }}</div>
         <div class="lab" ng-if="preview.pBcc.length">密送人</div>

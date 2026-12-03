@@ -1045,6 +1045,19 @@ mailtrapApp.controller('MailCtrl', function ($scope, $http, $sce, $timeout) {
     return filesize(bytes)
   }
 
+  // List rows are summaries and have no Raw.Data. Content.Size is the
+  // JavaScript length that Raw.Data.length used to be. A full message
+  // (search result, or the opened message) still uses Raw.Data.length.
+  $scope.listBytes = function(message) {
+    if (message && message.Raw && typeof message.Raw.Data === "string") {
+      return message.Raw.Data.length;
+    }
+    if (message && message.Content && typeof message.Content.Size === "number") {
+      return message.Content.Size;
+    }
+    return 0;
+  }
+
   $scope.tryDecodeContent = function(message) {
     var charset = "UTF-8"
     if(message.Content.Headers["Content-Type"][0]) {
@@ -1120,7 +1133,10 @@ mailtrapApp.controller('MailCtrl', function ($scope, $http, $sce, $timeout) {
     if(l != null && l !== "undefined") {
       return $scope.tryDecode(l);
     }
-    return message.Content.Body;
+    if (message.Content && typeof message.Content.Body === "string") {
+      return message.Content.Body;
+    }
+    return "";
   }
 
   $scope.findMatchingMIME = function(part, mime) {
@@ -1234,7 +1250,9 @@ mailtrapApp.controller('MailCtrl', function ($scope, $http, $sce, $timeout) {
   		source += k + ": " + v + "\n";
   	});
 	source += "\n";
-	source += message.Content.Body;
+	if (message.Content && typeof message.Content.Body === "string") {
+	  source += message.Content.Body;
+	}
 	return source;
   }
 
